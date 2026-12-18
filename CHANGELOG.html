@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pilulka – změny ve verzích</title>
+<style>
+  :root {
+    --bg: #f6f4fb;
+    --card: #ffffff;
+    --text: #1d1b22;
+    --muted: #5f5a6b;
+    --accent: #6a3fb5;
+    --accent-soft: #efe8fb;
+    --border: #e2dced;
+    --ok: #1f7a4d;
+    --warn: #9a5b00;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141218;
+      --card: #1e1b25;
+      --text: #ece8f4;
+      --muted: #aba4ba;
+      --accent: #c3a6ff;
+      --accent-soft: #2b2339;
+      --border: #322c3e;
+      --ok: #6fd39b;
+      --warn: #f0b75a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 2rem 1rem 4rem;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.55;
+  }
+  main { max-width: 820px; margin: 0 auto; }
+  header { margin-bottom: 1.5rem; }
+  h1 { margin: 0 0 .25rem; font-size: 1.9rem; color: var(--accent); }
+  .subtitle { color: var(--muted); margin: 0 0 1rem; }
+  .scheme {
+    background: var(--accent-soft);
+    border-radius: 10px;
+    padding: .75rem 1rem;
+    font-size: .92rem;
+    color: var(--muted);
+  }
+  .scheme code { color: var(--text); }
+  nav.toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    margin: 1rem 0 1.5rem;
+  }
+  nav.toc a {
+    text-decoration: none;
+    color: var(--accent);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: .25rem .7rem;
+    font-size: .85rem;
+  }
+  nav.toc a:hover { background: var(--accent-soft); }
+  article {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.1rem 1.3rem 1.2rem;
+    margin-bottom: 1.25rem;
+  }
+  article h2 {
+    margin: 0;
+    font-size: 1.2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    align-items: baseline;
+  }
+  article h2 .ver { color: var(--accent); }
+  .meta {
+    color: var(--muted);
+    font-size: .85rem;
+    margin: .15rem 0 .9rem;
+  }
+  h3 {
+    font-size: .8rem;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    margin: 1rem 0 .35rem;
+    color: var(--muted);
+  }
+  h3.added { color: var(--ok); }
+  h3.fixed { color: var(--warn); }
+  ul { margin: .2rem 0 .4rem; padding-left: 1.25rem; }
+  li { margin: .3rem 0; }
+  code {
+    font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    font-size: .88em;
+    background: var(--accent-soft);
+    border-radius: 4px;
+    padding: .05rem .3rem;
+  }
+  footer {
+    color: var(--muted);
+    font-size: .85rem;
+    text-align: center;
+    margin-top: 2rem;
+  }
+  footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Pilulka – změny ve verzích</h1>
+    <p class="subtitle">Historie všech vydaných verzí, nejnovější nahoře.</p>
+    <p class="scheme">
+      Označení verze: <code>major.beta.alpha</code> + písmeno zralosti
+      (<code>α</code> alpha, <code>β</code> beta, <code>γ</code> veřejná, <code>ω</code> vývoj)
+      + <code>(RRMMDD + písmeno buildu v daný den)</code>. <code>versionCode</code> je číslo pro
+      Android (musí růst).
+    </p>
+  </header>
+
+  <nav class="toc" aria-label="Verze">
+    <a href="#v004">0.0.4α(261218b)</a>
+    <a href="#v003">0.0.3α(261218a)</a>
+    <a href="#v002">0.0.2α(261217b)</a>
+    <a href="#v001">0.0.1α(261217a)</a>
+  </nav>
+
+  <article id="v004">
+    <h2><span class="ver">0.0.4α(261218b)</span></h2>
+    <p class="meta">18. 12. 2026 · versionCode 5</p>
+
+    <h3 class="fixed">Opraveno</h3>
+    <ul>
+      <li>Stažení databáze léčiv SÚKL se po prvním spuštění, po ručním stisknutí i po 30 dnech spustí
+        okamžitě přímo v aplikaci. Dřív ho jen plánoval WorkManager na pozadí, takže tlačítko
+        „Aktualizovat“ zdánlivě nic nedělalo.</li>
+      <li>Chyby stahování (DNS, spojení, timeout, SSL) se zobrazí výrazně červeně a tlačítko pro
+        opakování se jmenuje <strong>Zkusit stáhnout znovu</strong>.</li>
+      <li>Stahování už neblokuje hlavní vlákno (zámek chrání jen rychlé čtení a zápis stavu).</li>
+      <li>WorkManager zůstává jen pro plánování 30denní aktualizace na pozadí.</li>
+    </ul>
+
+    <h3 class="added">Přidáno</h3>
+    <ul>
+      <li>Viditelný progres stahování databáze: ukazatel průběhu a text
+        <code>Stahování databáze léčiv… 2,34 / 9,78 MB (24 %)</code> v dialogu hledání, v Nastavení
+        i v Dev menu.</li>
+      <li>Stav databáze se jako „běžící“ označí hned při startu stahování (nejde ho spustit dvakrát).</li>
+    </ul>
+
+    <h3>Technické</h3>
+    <ul>
+      <li><code>MedDbStatus</code> rozšířen o <code>bytesRead</code> / <code>bytesTotal</code>;
+        progres se hlásí po 16 KB nebo 250 ms.</li>
+      <li>Ověřeno na emulátoru (Android 9, API 28): čistá instalace stáhla 11 906 léků, offline chyba
+        i úspěšné opakování po obnovení sítě.</li>
+    </ul>
+  </article>
+
+  <article id="v003">
+    <h2><span class="ver">0.0.3α(261218a)</span></h2>
+    <p class="meta">18. 12. 2026 · versionCode 3 a 4</p>
+    <p>Vydáno ve dvou buildech (versionCode 3 a 4) se stejným označením verze – šlo o dvě části
+      jednoho rozděleného zadání.</p>
+
+    <h3 class="added">Přidáno</h3>
+    <ul>
+      <li><strong>Databáze léčiv SÚKL</strong> (otevřená data DLP): po instalaci se sama stáhne a jednou
+        za 30 dní se automaticky aktualizuje. Ruční aktualizaci lze vynutit nejdřív 7 dní po poslední
+        úspěšné. V Nastavení je stav, datum stažení, počet léků (~11 900) a odpočet do další
+        aktualizace (<code>24 dní, 7 hodin</code>, <code>&lt;1 hodina</code>).</li>
+      <li>V editoru léku tlačítko <strong>Hledat v databázi léčiv SÚKL</strong>: našeptá název, sílu
+        a formu (dávkování si určuje uživatel sám); bez databáze nebo offline funguje ruční zadání dál.</li>
+      <li>Oprávnění <code>INTERNET</code> a <code>ACCESS_NETWORK_STATE</code> (jen kvůli stahování
+        SÚKL), WorkManager pro plánování aktualizace na pozadí. Aktualizované texty o soukromí.</li>
+      <li><strong>Obnovit výchozí nastavení</strong>: tlačítko v Nastavení (s potvrzením) vrátí
+        eskalaci, odložení, zvuk, vibrace, reset hodin, jídelní pravidla i jazyk na výchozí hodnoty.
+        Léky ani historii dávek nesmaže a budíky znovu naplánuje.</li>
+      <li><strong>Více léků ve stejný čas</strong>: dávky se stejným časem se sloučí do jednoho přesného
+        buzení. Budík zvoní jednou, na obrazovce je první lék a „N dávky čekají“ / „Další v řadě: …“;
+        každá dávka se potvrzuje (vzato / odloženo / vynecháno) zvlášť a notifikace ukazuje počet
+        dalších dávek.</li>
+      <li>Dev menu: test databáze (vynucené stažení, posun času, simulace odpočtu, smazání databáze).</li>
+    </ul>
+
+    <h3 class="fixed">Opraveno</h3>
+    <ul>
+      <li>Aplikace už <strong>nenahrazuje systémový budík</strong>: místo <code>setAlarmClock()</code>
+        používá <code>setExactAndAllowWhileIdle()</code> a oprávnění jen
+        <code>SCHEDULE_EXACT_ALARM</code> (bez <code>USE_EXACT_ALARM</code>). Neobjevuje se jako další
+        budík v hodinách ani v liště.</li>
+      <li>Počítadlo odložení u testovacího budíku („zbývá 2×“) se nyní správně snižuje.</li>
+    </ul>
+
+    <h3>Změněno</h3>
+    <ul>
+      <li><strong>Falešné hovory jsou dočasně vypnuté</strong> (<code>FAKE_CALLS_ENABLED = false</code>
+        v <code>AlarmState.kt</code>). Eskalace je zvonění → hlasitě → tvrdý režim; kód a nastavení
+        zůstávají připravené pro pozdější zapnutí. Aplikace jen pošle notifikaci a spustí budík.</li>
+      <li><strong>Nalačno</strong> se řeší jen jídlo před lékem – co uživatel sní po něm, aplikace
+        neřeší. Texty v Nastavení, na Dnes, na budíku, v editoru i v onboardingu jsou sjednocené.</li>
+    </ul>
+  </article>
+
+  <article id="v002">
+    <h2><span class="ver">0.0.2α(261217b)</span></h2>
+    <p class="meta">17. 12. 2026 · versionCode 2</p>
+
+    <h3 class="added">Přidáno</h3>
+    <ul>
+      <li>Okno přesného času <strong>±3 minuty</strong> (vedle ±15/30/60/120 min a „kdykoli během dne“).</li>
+      <li>Výběr dávky z nabídky <code>1/4, 1/3, 1/2, 1, 2, 3…</code> a forma léku z nabídky (předplněná
+        <code>tableta</code>); české skloňování („1/2 tablety“, „1 tableta“ apod.).</li>
+      <li><strong>Dev menu</strong> otevřené trojitým klepnutím na kartu verze v Nastavení: rychlý test
+        budíku, start rovnou v které fázi (zvonění / hlasitě / falešný hovor / tvrdý režim), rychlá
+        eskalace, obnovení výchozí eskalace, ukázkový lék, mazání historie, reset dat a přehled
+        oprávnění.</li>
+    </ul>
+
+    <h3>Změněno</h3>
+    <ul>
+      <li>Síla léku se vždy zobrazuje s jednotkou <code>mg</code> (u složitých jednotek ze SÚKL např.
+        <code>0.75 mg/dáv</code>).</li>
+      <li>V Nastavení je u verze jen <code>Pilulka 0.0.2α(261217b)</code> bez vysvětlivky.</li>
+    </ul>
+  </article>
+
+  <article id="v001">
+    <h2><span class="ver">0.0.1α(261217a)</span></h2>
+    <p class="meta">17. 12. 2026 · versionCode 1 · první vydání</p>
+
+    <h3 class="added">Přidáno</h3>
+    <ul>
+      <li><strong>Léky</strong>: název, síla, dávka, forma, poznámka, barva, libovolný počet časů, dny
+        v týdnu, přesné okno ±15/30/60/120 min (nebo kdykoli během dne) a pravidlo nalačno / s jídlem
+        / kdykoli.</li>
+      <li><strong>Dnes</strong>: přehled dnešních dávek podle dávkového dne (začíná v
+        <code>resetHour</code>, výchozí 04:00), přepínač „vzato“ se každý den sám resetuje, tlačítko
+        „Snědla jsem“ a hlídání nalačno (výchozí 2 h), varování před potvrzením dávky.</li>
+      <li><strong>Neodbytný budík</strong>: přesné budíky, celoobrazovková obrazovka přes zamčený displej,
+        notifikace s akcemi, zvonění a vibrace, postupná eskalace zvonění → hlasitěji → falešný hovor →
+        tvrdý režim, odložení max 2× o 5 min (v tvrdém režimu jen podržením).</li>
+      <li><strong>Historie dávek</strong> (vzato / vynecháno / odloženo), uchovává se 180 dní.</li>
+      <li><strong>Nastavení</strong>: čeština / angličtina, eskalace, odložení, zvuk, vibrace, reset
+        hodin, jídelní pravidla, přehled oprávnění a tlačítko „Otestovat budík“.</li>
+      <li>Bez internetu, bez reklam a bez telemetrie.</li>
+    </ul>
+  </article>
+
+  <footer>
+    Stejný obsah v Markdownu: <a href="CHANGELOG.md">CHANGELOG.md</a>
+  </footer>
+</main>
+</body>
+</html>
